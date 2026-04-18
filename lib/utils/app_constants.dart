@@ -1,0 +1,24 @@
+class AppConstants {
+
+  static const String serverUrl = 'https://playora.devsbeta.com';
+ 
+  static const String accessToken = 'accessToken';
+  static const String password = 'userPassword';
+  static const String userId = 'userId';
+  static const String propertyId = 'propertyId';
+  static const String userRoles = 'userRoles';
+  static const String isLoggedIn = 'isLoggedIn';
+  static const String onBoarded = 'onBoarded';
+  static const String appVersion = '1.0.0+9';
+  static const String iosVersion = '1.0.0+1';
+  //SharedPref Constants
+  static const String cnic = 'CNIC';
+  static const String phoneNumber = 'phoneNumber';
+  static const String isWaiting = 'isWaiting';
+  static const String remoteMessage = 'remoteMessage';
+  static const String stripePublishableKey = 'pk_test_51LzDyRD3Wf4czxfiEfomKm5pCBQ3r0ZShDBPrqmvxoWq8SHFFyPjaWPhNwATZXYOzwRjgRkZPVDhglc3bg5pi87R00K2Zpwwth';
+
+  static String getProfileImagePath(String profileImage) {
+    return 'assets/images/$profileImage';
+  }
+}

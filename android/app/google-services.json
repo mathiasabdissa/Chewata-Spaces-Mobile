@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "389321581030",
+    "project_id": "playora-firebase-app",
+    "storage_bucket": "playora-firebase-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:389321581030:android:ad64673b2715ec2dc53627",
+        "android_client_info": {
+          "package_name": "com.devsbeta.playora"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLgOkZXIFoXKOO5dBkqLpo96K4k9Be0HA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
