@@ -5,6 +5,7 @@ import 'package:play_ora/lib/home/model/ground_detail.dart';
 import 'package:play_ora/lib/home/model/nearBy_ground_model.dart';
  
 import 'package:play_ora/lib/home/model/popular_ground_model.dart';
+import 'package:play_ora/lib/home/model/court_model.dart';
  
 import 'package:play_ora/lib/home/repo/repo.dart';
 import 'package:play_ora/widgets/football_loading_overlay.dart';
@@ -14,6 +15,7 @@ class HomeController extends GetxController {
   RxList<AllCategoryModel> categoriesList = RxList<AllCategoryModel>([]);
   RxList<PopularGroundsModel> popularGroundsList = RxList<PopularGroundsModel>([]);
   RxList<NearbyGroundModel> nearByGroundsList = RxList<NearbyGroundModel>([]);
+  RxList<CourtModel> courtsList = RxList<CourtModel>([]);
 
   Rx<GroundDetailModel> groundDetailsList = Rx<GroundDetailModel>(GroundDetailModel());
 
@@ -150,12 +152,34 @@ Future<void> getAllPopularGrounds() async {
 }  
 
 
+  Future<void> getAllCourts() async {
+    try {
+      FootballLoadingOverlay.show();
+
+      final List<dynamic> res = await _homeRepo.getAllCourts();
+      courtsList.value = res
+          .asMap()
+          .entries
+          .map((entry) => CourtModel.fromJson(entry.value))
+          .toList();
+
+      print('Courts loaded: ${courtsList.length}');
+    } catch (e) {
+      courtsList.clear();
+      print("Error in getAllCourts: $e");
+    } finally {
+      FootballLoadingOverlay.hide();
+    }
+  }
+
+
 @override
 void onReady() {
   super.onReady();
   getAllCategories();
   getAllPopularGrounds();
   getNearByGrounds();
+  getAllCourts();
 }
 
  }

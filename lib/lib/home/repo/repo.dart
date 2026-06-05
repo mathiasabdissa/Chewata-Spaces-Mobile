@@ -30,6 +30,16 @@ class HomeRepo {
     return res ?? [];
   }
 
+  Future<List<dynamic>> getAllCourts() async {
+    final res = await apiService.callApiWithMapForList(
+      api: 'courts',
+      requestType: 'Get',
+      mapData: {},
+    );
+
+    return res ?? [];
+  }
+
     Future<Map<String, dynamic>> getGroundDetails(String groundId) async {
     final res = await apiService.callApiWithMap(
       api: 'ground-details?ground_id=$groundId',

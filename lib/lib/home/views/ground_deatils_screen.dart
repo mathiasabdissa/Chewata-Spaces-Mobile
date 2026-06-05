@@ -146,11 +146,16 @@ class _GroundDetailsScreenState extends State<GroundDetailsScreen> {
   }
 
   Widget _buildImageHeader(BuildContext context, AppThemeColors colors, GroundDetailModel ground) {
+    final courts = ground.courts ?? [];
+    final String imageUrl = (courts.isNotEmpty && _currentCourtIndex < courts.length)
+        ? (courts[_currentCourtIndex].image ?? courts[_currentCourtIndex].categoryImage ?? ground.image ?? '')
+        : (ground.image ?? '');
+
     return SizedBox(
       height: 250.h,
       width: double.infinity,
       child: Image.network(
-        ground.image ?? '',
+        imageUrl,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) => Container(
           width: double.infinity,
@@ -314,8 +319,7 @@ class _GroundDetailsScreenState extends State<GroundDetailsScreen> {
                           borderRadius: BorderRadius.circular(12.r),
                          
                           image: DecorationImage(
-                            image: NetworkImage(court.categoryImage ?? ground.image ?? '',    ),
-                          
+                            image: NetworkImage(court.image ?? court.categoryImage ?? ground.image ?? '',    ),
                           ),
                           boxShadow: colors.cardShadow,
                         ),

@@ -90,6 +90,7 @@ class GroundDetailModel {
 class Courts {
   int? id;
   String? name;
+  String? image;
   int? categoryId;
   String? categoryName;
   String? categoryImage;
@@ -101,6 +102,7 @@ class Courts {
   Courts(
       {this.id,
       this.name,
+      this.image,
       this.categoryId,
       this.categoryName,
       this.categoryImage,
@@ -112,6 +114,7 @@ class Courts {
   Courts.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
+    image = json['image'];
     categoryId = json['category_id'];
     categoryName = json['category_name'];
     categoryImage = json['category_image'];
@@ -125,6 +128,7 @@ class Courts {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['name'] = this.name;
+    data['image'] = this.image;
     data['category_id'] = this.categoryId;
     data['category_name'] = this.categoryName;
     data['category_image'] = this.categoryImage;

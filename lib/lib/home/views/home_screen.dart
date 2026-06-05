@@ -11,6 +11,8 @@ import 'package:play_ora/lib/home/model/popular_ground_model.dart'
     show PopularGroundsModel;
 import 'package:play_ora/lib/home/views/near_by_ground.dart';
 import 'package:play_ora/lib/home/views/popular_groud.dart';
+import 'package:play_ora/lib/home/model/court_model.dart';
+import 'package:play_ora/lib/home/views/courts_view_all_screen.dart';
 import 'package:play_ora/lib/home/views/search_screen.dart';
 import 'package:play_ora/lib/profile/controller/profile_controller.dart';
 import '../../../utils/app_colors.dart';
@@ -23,6 +25,7 @@ import 'categories_view_all_screen.dart';
 import 'category_ground_screen.dart';
 import 'filter_bottom_sheet.dart';
 import 'ground_deatils_screen.dart';
+import 'court_details_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
@@ -40,6 +43,7 @@ class HomeScreen extends StatelessWidget {
         homeController.getAllCategories();
         homeController.getAllPopularGrounds();
         homeController.getNearByGrounds();
+        homeController.getAllCourts();
         profileController.getProfile();
         bookingController.getUpcomingBookings();
         bookingController.getCompletedBookings();
@@ -107,6 +111,27 @@ class HomeScreen extends StatelessWidget {
                     return _buildPopularGroundsList(
                       context,
                       homeController.popularGroundsList,
+                      colors,
+                    );
+                  }),
+
+                  // Courts Section
+                  _buildSectionHeader(
+                    context: context,
+                    title: 'Courts',
+                    onViewAll: () => Get.to(
+                      () => CourtsViewAllScreen(),
+                      transition: Transition.rightToLeft,
+                    ),
+                  ),
+
+                  SizedBox(height: 20.h),
+
+                  // Courts List
+                  Obx(() {
+                    return _buildCourtsList(
+                      context,
+                      homeController.courtsList,
                       colors,
                     );
                   }),
@@ -389,6 +414,42 @@ homeController.nearByGroundsList.isEmpty? Container(
           );
         },
       ),
+    );
+  }
+
+  Widget _buildCourtsList(
+    BuildContext context,
+    List<CourtModel> courts,
+    AppThemeColors colors,
+  ) {
+    return SizedBox(
+      height: 240.h,
+      child: courts.isEmpty
+          ? Center(
+              child: Text(
+                'No courts available',
+                style: AppTextStyle.regularSecondary16(context),
+              ),
+            )
+          : ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: courts.length,
+              separatorBuilder: (_, __) => SizedBox(width: 16.w),
+              itemBuilder: (context, index) {
+                final court = courts[index];
+                return _CourtCard(
+                  court: court,
+                  colors: colors,
+                  onTap: () => Get.to(
+                    () => CourtDetailsScreen(
+                      groundId: court.groundId.toString(),
+                      courtId: court.id.toString(),
+                    ),
+                    transition: Transition.rightToLeft,
+                  ),
+                );
+              },
+            ),
     );
   }
 
@@ -811,6 +872,109 @@ class _NearByGroundCard extends StatelessWidget {
                       Text(
                         '${NumberFormat('#,###').format(ground.pricePerHour)} ${ground.currencySymbol}',
 
+                        style: AppTextStyle.boldPrimary16,
+                      ),
+                      Text(
+                        '/hour',
+                        style: AppTextStyle.regularSecondary12(context),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CourtCard extends StatelessWidget {
+  final CourtModel court;
+  final AppThemeColors colors;
+  final VoidCallback onTap;
+
+  const _CourtCard({
+    required this.court,
+    required this.colors,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 280.w,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(25.r),
+          color: colors.surface,
+          boxShadow: colors.cardShadow,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Image
+            ClipRRect(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(16.r),
+              ),
+              child: Image.network(
+                court.image ?? court.groundImage ?? '',
+                height: 120.h,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    height: 120.h,
+                    width: double.infinity,
+                    color: colors.shimmerBase,
+                    child: Icon(
+                      Icons.sports_soccer,
+                      size: 48.sp,
+                      color: colors.iconSecondary,
+                    ),
+                  );
+                },
+              ),
+            ),
+            // Details
+            Padding(
+              padding: EdgeInsets.all(12.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    court.name ?? '',
+                    style: AppTextStyle.bold16(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  SizedBox(height: 6.h),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.location_on_rounded,
+                        size: 14.sp,
+                        color: colors.iconSecondary,
+                      ),
+                      SizedBox(width: 4.w),
+                      Expanded(
+                        child: Text(
+                          court.groundAddress ?? '',
+                          style: AppTextStyle.regularSecondary12(context),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 8.h),
+                  Row(
+                    children: [
+                      Text(
+                        '${NumberFormat('#,###').format(double.tryParse(court.ratePerHour ?? '0') ?? 0)} ${court.currencySymbol ?? '\$'}',
                         style: AppTextStyle.boldPrimary16,
                       ),
                       Text(
