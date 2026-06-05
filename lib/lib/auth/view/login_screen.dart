@@ -99,7 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: authController.passwordController,
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
-                    hintText: '••••••',
+                    hintText: 'Password',
                     hintStyle: AppTextStyle.regular16(
                       context,
                     ).copyWith(color: colors.textSecondary),

@@ -576,6 +576,7 @@ class _GroundCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Container(
                       height: 180.h,
+                      width: double.infinity,
                       color: colors.shimmerBase,
                       child: Icon(Icons.sports_soccer, size: 48.sp, color: colors.iconSecondary),
                     ),

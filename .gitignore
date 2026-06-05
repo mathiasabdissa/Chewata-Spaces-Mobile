@@ -27,3 +27,11 @@ doc/api/
 
 .flutter-plugins
 .flutter-plugins-dependencies
+
+# FVM (Flutter Version Manager)
+.fvm/
+.fvmrc
+
+# Kotlin / Android compiler logs
+android/.kotlin/
+*.log

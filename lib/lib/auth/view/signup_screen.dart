@@ -18,6 +18,7 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
 
   bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
 
 final AuthController _authController = Get.put(AuthController()); 
 
@@ -150,7 +151,7 @@ final AuthController _authController = Get.put(AuthController());
                   controller: _authController.signupPasswordController,
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
-                    hintText: '••••••',
+                    hintText: 'Password',
                     hintStyle: AppTextStyle.regular16(context).copyWith(
                       color: colors.textSecondary,
                     ),
@@ -166,6 +167,41 @@ final AuthController _authController = Get.put(AuthController());
                       onPressed: () {
                         setState(() {
                           _obscurePassword = !_obscurePassword;
+                        });
+                      },
+                    ),
+                  ),
+                  style: AppTextStyle.regular16(context),
+                ),
+              ),
+              SizedBox(height: 16.h),
+
+              // Confirm Password TextField
+              Container(
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: TextField(
+                  controller: _authController.signupConfirmPasswordController,
+                  obscureText: _obscureConfirmPassword,
+                  decoration: InputDecoration(
+                    hintText: 'Confirm Password',
+                    hintStyle: AppTextStyle.regular16(context).copyWith(
+                      color: colors.textSecondary,
+                    ),
+                    border: InputBorder.none,
+                    contentPadding: EdgeInsets.all(16.w),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscureConfirmPassword
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: colors.iconSecondary,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _obscureConfirmPassword = !_obscureConfirmPassword;
                         });
                       },
                     ),

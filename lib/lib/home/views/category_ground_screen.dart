@@ -473,6 +473,8 @@ class _GroundGridCard extends StatelessWidget {
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
+                          width: double.infinity,
+                          height: double.infinity,
                           color: colors.shimmerBase,
                           child: Icon(
                             Icons.sports_soccer,

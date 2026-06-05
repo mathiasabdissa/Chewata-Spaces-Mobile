@@ -1,6 +1,8 @@
+import 'dart:io';
+
 class AppConstants {
 
-  static const String serverUrl = 'https://playora.devsbeta.com';
+  static String get serverUrl => Platform.isAndroid ? 'http://127.0.0.1:8000' : 'http://127.0.0.1:8000';
  
   static const String accessToken = 'accessToken';
   static const String password = 'userPassword';

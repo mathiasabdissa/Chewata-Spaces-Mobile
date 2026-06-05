@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart' show Colors, EdgeInsets;
 import 'package:get/route_manager.dart';
@@ -5,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../utils/app_constants.dart';
 import '../utils/functions.dart';
 import 'network_checker.dart';
+import '../lib/auth/view/login_screen.dart';
 
 class ApiService {
   static const String _endPoint = '/api/v1/';
@@ -27,7 +29,10 @@ class ApiService {
 
     String baseUrl = await AppConstants.serverUrl;
     BaseOptions options = BaseOptions(
-      headers: {'Authorization': await getAccessToken()},
+      headers: {
+        'Authorization': await getAccessToken(),
+        'Accept': 'application/json',
+      },
       baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
@@ -40,7 +45,7 @@ class ApiService {
       var response = await dio.post(serverUrl, data: formData);
       print("Get Data: ${response.data}");
       if (response.statusCode == 200) {
-        return response.data['data'];
+        return _resolveImageUrls(response.data['data']);
       }
     } on DioException catch (e) {
       print(e.response?.data);
@@ -59,6 +64,10 @@ class ApiService {
         String msg = e.response?.data?['message']?['message'] ??
             'The provided credentials are incorrect.';
         snackBar('Unauthorized', msg);
+        if (!e.requestOptions.path.endsWith('sign-in')) {
+          removeToken();
+          Get.offAll(() => const LoginScreen());
+        }
       } else if (e.response!.statusCode! >= 400) {
         snackBar(
             'Warning', '${e.response!.data['msg'] ?? 'Something went wrong!'}');
@@ -78,7 +87,10 @@ class ApiService {
 
     String baseUrl = await AppConstants.serverUrl;
     BaseOptions options = BaseOptions(
-      headers: {'Authorization': await getAccessToken()},
+      headers: {
+        'Authorization': await getAccessToken(),
+        'Accept': 'application/json',
+      },
       baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
@@ -89,7 +101,7 @@ class ApiService {
     try {
       var response = await dio.post(serverUrl, data: formData);
       if (response.statusCode == 200) {
-        return response.data['data'];
+        return _resolveImageUrls(response.data['data']);
       }
     } on DioException catch (e) {
        _handleDioError(e);
@@ -107,7 +119,10 @@ class ApiService {
     if (!await NetworkChecker.checkAndShowNoInternet()) return null;
     String baseUrl = await AppConstants.serverUrl;
     BaseOptions options = BaseOptions(
-      headers: {'Authorization': await getAccessToken()},
+      headers: {
+        'Authorization': await getAccessToken(),
+        'Accept': 'application/json',
+      },
       baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
@@ -129,7 +144,7 @@ class ApiService {
 
       print("Get Data: ${response.data}");
       if (response.statusCode == 200) {
-        return response.data['data']; //this will never change
+        return _resolveImageUrls(response.data['data']); //this will never change
       }
     } on DioException catch (e) {
        _handleDioError(e);
@@ -149,7 +164,10 @@ class ApiService {
     if (!await NetworkChecker.checkAndShowNoInternet()) return null;
     String baseUrl = await AppConstants.serverUrl;
     BaseOptions options = BaseOptions(
-      headers: {'Authorization': await getAccessToken()},
+      headers: {
+        'Authorization': await getAccessToken(),
+        'Accept': 'application/json',
+      },
       baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
@@ -171,7 +189,7 @@ class ApiService {
 
       print("Get Data: ${response.data}");
       if (response.statusCode == 200) {
-        return response.data;  
+        return _resolveImageUrls(response.data);  
       }
     } on DioException catch (e) {
        _handleDioError(e);
@@ -191,7 +209,10 @@ class ApiService {
     if (!await NetworkChecker.checkAndShowNoInternet()) return null;
     String baseUrl = await AppConstants.serverUrl;
     BaseOptions options = BaseOptions(
-      headers: {'Authorization': await getAccessToken()},
+      headers: {
+        'Authorization': await getAccessToken(),
+        'Accept': 'application/json',
+      },
       baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
@@ -210,7 +231,7 @@ class ApiService {
       }
 
       if (response.statusCode == 200) {
-        return response.data['data'];
+        return _resolveImageUrls(response.data['data']);
       }
     } on DioException catch (e) {
        _handleDioError(e);
@@ -259,6 +280,10 @@ class ApiService {
           margin: EdgeInsets.all(16),
           duration: Duration(seconds: 4),
         );
+        if (!e.requestOptions.path.endsWith('sign-in')) {
+          removeToken();
+          Get.offAll(() => const LoginScreen());
+        }
       } else if (e.response!.statusCode! >= 400) {
         String errorMsg = 'Something went wrong!';
         if (e.response?.data is Map<String, dynamic>) {
@@ -321,4 +346,24 @@ class ApiService {
   //   await prefs.remove(AppConstants.userId);
   //   await prefs.remove(AppConstants.schoolBranchId); // 👈 new
   // }
+
+  static dynamic _resolveImageUrls(dynamic data) {
+    if (data is Map) {
+      final Map<String, dynamic> result = {};
+      data.forEach((key, value) {
+        result[key.toString()] = _resolveImageUrls(value);
+      });
+      return result;
+    } else if (data is List) {
+      return data.map((item) => _resolveImageUrls(item)).toList();
+    } else if (data is String) {
+      final String baseUrl = AppConstants.serverUrl;
+      if (data.startsWith('http://127.0.0.1:8000')) {
+        return data.replaceFirst('http://127.0.0.1:8000', baseUrl);
+      } else if (data.startsWith('http://localhost:8000')) {
+        return data.replaceFirst('http://localhost:8000', baseUrl);
+      }
+    }
+    return data;
+  }
 }

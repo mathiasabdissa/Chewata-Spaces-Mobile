@@ -332,6 +332,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => Container(
                           height: 200.h,
+                          width: double.infinity,
                           color: colors.shimmerBase,
                           child: Icon(Icons.sports_cricket,
                               size: 60.sp, color: colors.iconSecondary),

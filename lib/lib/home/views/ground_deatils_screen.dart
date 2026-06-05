@@ -153,6 +153,7 @@ class _GroundDetailsScreenState extends State<GroundDetailsScreen> {
         ground.image ?? '',
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) => Container(
+          width: double.infinity,
           color: colors.shimmerBase,
           child: Icon(Icons.sports_soccer, size: 64.sp, color: colors.iconSecondary),
         ),
@@ -276,7 +277,7 @@ class _GroundDetailsScreenState extends State<GroundDetailsScreen> {
         Text('Select Court', style: AppTextStyle.bold18(context)),
         SizedBox(height: 12.h),
         SizedBox(
-          height: 150.h,
+          height: 170.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: courts.length,
@@ -291,7 +292,7 @@ class _GroundDetailsScreenState extends State<GroundDetailsScreen> {
                   });
                 },
                 child: Container(
-                  padding: EdgeInsets.all(12.w),
+                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
                   decoration: BoxDecoration(
                      border: isSelected 
                               ? Border.all(color: AppColors.primary, width: 2) 

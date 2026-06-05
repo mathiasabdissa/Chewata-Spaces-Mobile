@@ -89,6 +89,48 @@ Once your environment is ready:
     - **Android (APK)**: `flutter build apk --release`
     - **iOS (IPA)**: `flutter build ios --release`
 
+### 🔧 Running on macOS 13 (Ventura) & Emulator Troubleshooting
+
+If you are running on macOS 13 (Ventura) or experience build/runtime failures on the Android emulator:
+
+#### 1. Pinning Flutter SDK
+Due to minimum deployment target restrictions on newer Dart releases, pin your local version to **Flutter `3.32.8`** (with Dart `3.8.1`). Create a `.fvmrc` in your project root:
+```json
+{
+  "flutter": "3.32.8"
+}
+```
+Run `fvm flutter pub get` to resolve dependencies.
+
+#### 2. Stripe & Android SDK Configuration
+Modern Stripe plugins require high compilation SDK levels. In `android/app/build.gradle.kts`:
+- Set `compileSdk = 36`
+- Set `minSdk = 23` (Android 6.0)
+- Set `ndkVersion = "28.2.13676358"` (or your current stable local NDK version to prevent corrupted download attempts).
+
+#### 3. Kotlin Gradle Plugin Mismatches
+If you receive metadata compilation conflicts (e.g. metadata version 2.3.0 expected 2.1.0):
+- Upgrade the Kotlin Gradle Plugin version in `android/settings.gradle.kts` to `"2.3.10"`.
+- Migrate deprecated `kotlinOptions { jvmTarget = ... }` in `android/app/build.gradle.kts` to the new compiler options DSL:
+```kotlin
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
+}
+```
+
+#### 4. Emulator Getting Killed (Low Memory Killer)
+If your app launches and immediately exits with `Lost connection to device` (specifically killed by `lowmemorykiller`):
+- Shut down the emulator: `adb emu kill`
+- Open `~/.android/avd/<your_device>.avd/config.ini`
+- Update settings to allocate more RAM and heap size:
+  ```ini
+  hw.ramSize=4096
+  vm.heapSize=512
+  ```
+- Restart the emulator and run the app again.
+
 ---
 
 ## 3. How to Change Server URL

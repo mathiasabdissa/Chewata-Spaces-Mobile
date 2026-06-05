@@ -355,7 +355,7 @@ homeController.nearByGroundsList.isEmpty? Container(
     AppThemeColors colors,
   ) {
     return SizedBox(
-      height: 220.h,
+      height: 240.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: grounds.length,
@@ -391,7 +391,7 @@ homeController.nearByGroundsList.isEmpty? Container(
     AppThemeColors colors,
   ) {
     return SizedBox(
-      height: 220.h,
+      height: 240.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: grounds.length,
@@ -512,7 +512,8 @@ class _PopularGroundCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
-                        height: 160.h,
+                        height: 120.h,
+                        width: double.infinity,
                         color: colors.shimmerBase,
                         child: Icon(
                           Icons.sports_soccer,
@@ -686,7 +687,8 @@ class _NearByGroundCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
-                        height: 160.h,
+                        height: 120.h,
+                        width: double.infinity,
                         color: colors.shimmerBase,
                         child: Icon(
                           Icons.sports_soccer,

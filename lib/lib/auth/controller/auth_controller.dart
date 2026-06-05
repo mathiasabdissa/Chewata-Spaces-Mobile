@@ -35,6 +35,7 @@ forgotPasswordEmailController.dispose();
     lastNameController.dispose();
     signupEmailController.dispose();
     signupPasswordController.dispose();
+    signupConfirmPasswordController.dispose();
      for (var controller in otpControllers) {
       controller.dispose();
     }
@@ -48,6 +49,7 @@ forgotPasswordEmailController.dispose();
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController signupEmailController = TextEditingController();
   final TextEditingController signupPasswordController = TextEditingController();
+  final TextEditingController signupConfirmPasswordController = TextEditingController();
   final TextEditingController signUpNumberController = TextEditingController();
 
 
@@ -162,6 +164,17 @@ final lastName = lastNameController.text.trim();
 
   if (password.length < 6) {
     _showError("Password must be at least 6 characters");
+    return false;
+  }
+
+  final confirmPassword = signupConfirmPasswordController.text.trim();
+  if (confirmPassword.isEmpty) {
+    _showError("Confirm Password is required");
+    return false;
+  }
+
+  if (password != confirmPassword) {
+    _showError("Passwords do not match");
     return false;
   }
 
@@ -345,7 +358,7 @@ Future<void> signUp() async {
       {
         'email': signupEmailController.text.trim(),
         'password': signupPasswordController.text.trim(),
-        'password_confirmation': signupPasswordController.text.trim(),
+        'password_confirmation': signupConfirmPasswordController.text.trim(),
         'name': '${firstNameController.text.trim()} ${lastNameController.text.trim()}',
         'contact_no': signUpNumberController.text.trim(),
       },
