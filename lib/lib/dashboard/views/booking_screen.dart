@@ -122,7 +122,7 @@ class BookingScreen extends StatelessWidget {
                               '${booking.startTime} - ${booking.endTime}',
                           isCompleted: false,
                           paidAmount: booking.paidAmount != null
-                              ? '\$${booking.paidAmount}'
+                              ? '${booking.paidAmount} ${booking.currencySymbol ?? '\$'}'
                               : 'N/A',
                         );
                       },
@@ -155,7 +155,7 @@ class BookingScreen extends StatelessWidget {
                               '${booking.startTime} - ${booking.endTime}',
                           isCompleted: false,
                           paidAmount: booking.paidAmount != null
-                              ? '\$${booking.paidAmount}'
+                              ? '${booking.paidAmount} ${booking.currencySymbol ?? '\$'}'
                               : 'N/A',
                         );
                       },

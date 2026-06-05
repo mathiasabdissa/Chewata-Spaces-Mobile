@@ -20,12 +20,12 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   bool showAllCategories = false;
 
   final List<Map<String, String>> priceRanges = [
-    {'label': '\$20.00 To \$50.00', 'value': '20-50'},
-    {'label': '\$50.00 To \$100.00', 'value': '50-100'},
-    {'label': '\$100.00 To \$150.00', 'value': '100-150'},
-    {'label': '\$150.00 To \$200.00', 'value': '150-200'},
-    {'label': '\$200.00 To \$250.00', 'value': '200-250'},
-    {'label': '\$250.00 To \$300.00', 'value': '250-300'},
+    {'label': '20.00 To 50.00 \$', 'value': '20-50'},
+    {'label': '50.00 To 100.00 \$', 'value': '50-100'},
+    {'label': '100.00 To 150.00 \$', 'value': '100-150'},
+    {'label': '150.00 To 200.00 \$', 'value': '150-200'},
+    {'label': '200.00 To 250.00 \$', 'value': '200-250'},
+    {'label': '250.00 To 300.00 \$', 'value': '250-300'},
   ];
 
   final List<String> groundTypes = ['All', '5A', '7A'];

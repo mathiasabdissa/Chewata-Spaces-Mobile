@@ -68,6 +68,23 @@ class GroundDetailModel {
     }
     return data;
   }
+
+  String get location => address ?? 'Unknown Location';
+  String get imageUrl => image ?? '';
+
+  double get pricePerHour {
+    if (courts != null && courts!.isNotEmpty) {
+      return double.tryParse(courts![0].ratePerHour ?? '0') ?? 0.0;
+    }
+    return 0.0;
+  }
+
+  String get currencySymbol {
+    if (courts != null && courts!.isNotEmpty) {
+      return courts![0].currencySymbol ?? '\$';
+    }
+    return '\$';
+  }
 }
 
 class Courts {

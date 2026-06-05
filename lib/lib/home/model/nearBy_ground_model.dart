@@ -58,6 +58,13 @@ class NearbyGroundModel {
     return 0.0;
   }
 
+  String get currencySymbol {
+    if (courts != null && courts!.isNotEmpty) {
+      return courts![0].currencySymbol ?? '\$';
+    }
+    return '\$';
+  }
+
   String get openTime => (courts != null && courts!.isNotEmpty) ? courts![0].openingTime ?? '09:00 AM' : '09:00 AM';
   String get closeTime => (courts != null && courts!.isNotEmpty) ? courts![0].closingTime ?? '10:00 PM' : '10:00 PM';
   

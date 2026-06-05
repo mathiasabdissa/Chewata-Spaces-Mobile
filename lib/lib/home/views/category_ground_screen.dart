@@ -402,9 +402,7 @@ class _GroundListCard extends StatelessWidget {
                         Row(
                           children: [
                             Text(
-                             '\$${NumberFormat('#,###').format(ground.pricePerHour)}',
- 
-                              // '\$${ground.pricePerHour.toStringAsFixed(0)}',
+                              '${NumberFormat('#,###').format(ground.pricePerHour)} ${ground.currencySymbol}',
                               style: AppTextStyle.boldPrimary16,
                             ),
                             Text(
@@ -555,7 +553,7 @@ class _GroundGridCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '\$${ground.pricePerHour.toStringAsFixed(0)}/hr',
+                          '${ground.pricePerHour.toStringAsFixed(0)} ${ground.currencySymbol}/hr',
                           style: AppTextStyle.boldPrimary14,
                         ),
                         Row(

@@ -445,9 +445,9 @@ class _NearByGroundsViewAllScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('\$0', style: AppTextStyle.regularSecondary14(context)),
+                  Text('0 \$', style: AppTextStyle.regularSecondary14(context)),
                   Text(
-                    '\$100',
+                    '100 \$',
                     style: AppTextStyle.regularSecondary14(context),
                   ),
                 ],
@@ -721,9 +721,7 @@ Padding(
           ),
           // Only show price if it's a Popular model
           Text(
-            '\$${NumberFormat('#,###').format(ground.pricePerHour)}',
-
-            // '\$${ground.pricePerHour.toStringAsFixed(0)}',
+            '${NumberFormat('#,###').format(ground.pricePerHour)} ${ground.currencySymbol}',
             style: AppTextStyle.boldPrimary18,
           ),
         ],

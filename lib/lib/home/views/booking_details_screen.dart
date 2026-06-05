@@ -131,7 +131,7 @@ class BookingDetailsScreen extends StatelessWidget {
                         _buildInfoRow(
                           context,
                           'Total',
-                          '\$${ground.pricePerHour.toStringAsFixed(2)}',
+                          '${ground.pricePerHour.toStringAsFixed(2)} ${ground.currencySymbol}',
                           colors,
                         ),
                       ],

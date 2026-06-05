@@ -81,7 +81,7 @@ class HomeScreen extends StatelessWidget {
                   Obx(() {
                     return _buildCategoriesGrid(
                       context,
-                      homeController.categoriesList.take(4).toList(),
+                      homeController.categoriesList,
                       colors,
                     );
                   }),
@@ -332,20 +332,28 @@ homeController.nearByGroundsList.isEmpty? Container(
     List<AllCategoryModel> categories,
     AppThemeColors colors,
   ) {
-    return Wrap(
-      spacing: 12.w,
-      runSpacing: 16.h,
-      alignment: WrapAlignment.start,
-      children: categories.map((category) {
-        return _CategoryItem(
-          category: category,
-          colors: colors,
-          onTap: () => Get.to(
-            () => CategoryGroundsScreen(category: category),
-            transition: Transition.rightToLeft,
-          ),
-        );
-      }).toList(),
+    if (categories.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: categories.map((category) {
+          return Padding(
+            padding: EdgeInsets.only(right: 16.w),
+            child: _CategoryItem(
+              category: category,
+              colors: colors,
+              onTap: () => Get.to(
+                () => CategoryGroundsScreen(category: category),
+                transition: Transition.rightToLeft,
+              ),
+            ),
+          );
+        }).toList(),
+      ),
     );
   }
 
@@ -626,7 +634,7 @@ class _PopularGroundCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        '\$${NumberFormat('#,###').format(ground.pricePerHour)}',
+                        '${NumberFormat('#,###').format(ground.pricePerHour)} ${ground.currencySymbol}',
 
                         style: AppTextStyle.boldPrimary16,
                       ),
@@ -801,7 +809,7 @@ class _NearByGroundCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        '\$${NumberFormat('#,###').format(ground.pricePerHour)}',
+                        '${NumberFormat('#,###').format(ground.pricePerHour)} ${ground.currencySymbol}',
 
                         style: AppTextStyle.boldPrimary16,
                       ),

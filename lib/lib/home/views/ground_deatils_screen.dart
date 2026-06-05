@@ -432,10 +432,7 @@ class _GroundDetailsScreenState extends State<GroundDetailsScreen> {
               icon: Icons.attach_money_rounded,
               title: 'Price per Hour',
               value:
-              
-         '\$${NumberFormat('#,###').format(
-  double.tryParse(currentCourt.ratePerHour ?? '') ?? 0,
-)}',
+                       '${NumberFormat('#,###').format(double.tryParse(currentCourt.ratePerHour ?? '') ?? 0)} ${currentCourt.currencySymbol ?? '\$'}',
 
 
               //  '\$${currentCourt.ratePerHour}',

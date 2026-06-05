@@ -198,7 +198,7 @@ class _SelectDateTimeScreenState extends State<SelectDateTimeScreen> {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                    '\$${_totalPrice.toStringAsFixed(0)}',
+                    '${_totalPrice.toStringAsFixed(0)} ${widget.ground.currencySymbol}',
                   style: AppTextStyle.bold20(context),
                 ),
               ],

@@ -303,6 +303,9 @@ class _BookingTabDetailsScreenState extends State<BookingTabDetailsScreen> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final amountParsed = double.tryParse(widget.paidAmount.replaceAll(RegExp(r'[^0-9.]'), '')) ?? 0.0;
+    final currencySymbolClean = widget.paidAmount.replaceAll(RegExp(r'[0-9. ]'), '');
+    final finalCurrencySymbol = currencySymbolClean.isNotEmpty ? currencySymbolClean : '\$';
 
     return Scaffold(
       backgroundColor: colors.bgColor,
@@ -397,20 +400,7 @@ class _BookingTabDetailsScreenState extends State<BookingTabDetailsScreen> {
                   SizedBox(height: 12.h),
                   _DetailRow(
                     icon: Icons.payment_rounded,
-                    text: 
-
- '\$${NumberFormat('#,###').format(
-  double.tryParse(
-    widget.paidAmount.replaceAll(RegExp(r'[^0-9.]'), '')
-  ) ?? 0,
-)} Paid',
-   
-                    
-                    // '${'\$${NumberFormat('#,###').format()}'} Paid',
-
-
-
-                    
+                    text: '${NumberFormat('#,###').format(amountParsed)} $finalCurrencySymbol Paid',
                     isDark: isDark,
                   ),
                   SizedBox(height: 32.h),
