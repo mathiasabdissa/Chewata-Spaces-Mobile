@@ -7,6 +7,7 @@ import 'package:play_ora/lib/home/controller/home_controller.dart';
 import 'package:play_ora/lib/home/model/ground_detail.dart';
 import 'package:play_ora/lib/home/model/popular_ground_model.dart' as pg;
 import 'package:play_ora/lib/home/views/selcect_date_time_screen.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../utils/app_colors.dart';
 import '../../../utils/app_text_style.dart';
 import '../../../utils/app_theme_colors.dart';
@@ -126,7 +127,10 @@ class _GroundDetailsScreenState extends State<GroundDetailsScreen> {
                   _buildIconButton(
                     icon: Icons.share_outlined,
                     colors: colors,
-                    onTap: () {},
+                    onTap: () {
+                      final String shareText = 'Check out ${ground.name} located at ${ground.address ?? "our facilities"}! Book your slot now on Chewata Spaces: playora://ground?id=${ground.id}';
+                      Share.share(shareText);
+                    },
                   ),
                 ],
               ),

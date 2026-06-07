@@ -2,6 +2,7 @@ class CourtModel {
   int? id;
   String? name;
   String? image;
+  List<String>? images;
   String? ratePerHour;
   String? openingTime;
   String? closingTime;
@@ -18,6 +19,7 @@ class CourtModel {
     this.id,
     this.name,
     this.image,
+    this.images,
     this.ratePerHour,
     this.openingTime,
     this.closingTime,
@@ -35,6 +37,9 @@ class CourtModel {
     id = json['id'];
     name = json['name'];
     image = json['image'];
+    if (json['images'] != null) {
+      images = List<String>.from(json['images']);
+    }
     ratePerHour = json['rate_per_hour'];
     openingTime = json['opening_time'];
     closingTime = json['closing_time'];
@@ -53,6 +58,7 @@ class CourtModel {
     data['id'] = id;
     data['name'] = name;
     data['image'] = image;
+    data['images'] = images;
     data['rate_per_hour'] = ratePerHour;
     data['opening_time'] = openingTime;
     data['closing_time'] = closingTime;

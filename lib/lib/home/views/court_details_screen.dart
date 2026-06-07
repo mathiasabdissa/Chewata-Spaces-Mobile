@@ -7,6 +7,7 @@ import 'package:play_ora/lib/home/controller/home_controller.dart';
 import 'package:play_ora/lib/home/model/ground_detail.dart';
 import 'package:play_ora/lib/home/model/popular_ground_model.dart' as pg;
 import 'package:play_ora/lib/home/views/selcect_date_time_screen.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../utils/app_colors.dart';
 import '../../../utils/app_text_style.dart';
 import '../../../utils/app_theme_colors.dart';
@@ -27,6 +28,8 @@ class CourtDetailsScreen extends StatefulWidget {
 
 class _CourtDetailsScreenState extends State<CourtDetailsScreen> {
   final HomeController homeController = Get.find<HomeController>();
+  final PageController _pageController = PageController();
+  int _currentImageIndex = 0;
 
   @override
   void initState() {
@@ -34,6 +37,12 @@ class _CourtDetailsScreenState extends State<CourtDetailsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.getGroundDetails(widget.groundId);
     });
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   @override
@@ -131,7 +140,10 @@ class _CourtDetailsScreenState extends State<CourtDetailsScreen> {
                   _buildIconButton(
                     icon: Icons.share_outlined,
                     colors: colors,
-                    onTap: () {},
+                    onTap: () {
+                      final String shareText = 'Check out $courtName at ${ground.name} located at ${ground.address ?? "our facilities"}! Book your slot now on Chewata Spaces: playora://court?groundId=${ground.id}&courtId=${court.id}';
+                      Share.share(shareText);
+                    },
                   ),
                 ],
               ),
@@ -151,20 +163,77 @@ class _CourtDetailsScreenState extends State<CourtDetailsScreen> {
   }
 
   Widget _buildImageHeader(BuildContext context, AppThemeColors colors, GroundDetailModel ground, Courts court) {
-    final String imageUrl = court.image ?? court.categoryImage ?? ground.image ?? '';
+    final List<String> imageUrls = [];
+    if (court.images != null && court.images!.isNotEmpty) {
+      imageUrls.addAll(court.images!);
+    } else {
+      final String fallbackUrl = court.image ?? court.categoryImage ?? ground.image ?? '';
+      if (fallbackUrl.isNotEmpty) {
+        imageUrls.add(fallbackUrl);
+      }
+    }
 
-    return SizedBox(
-      height: 250.h,
-      width: double.infinity,
-      child: Image.network(
-        imageUrl,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => Container(
-          width: double.infinity,
+    if (imageUrls.isEmpty) {
+      return SizedBox(
+        height: 250.h,
+        width: double.infinity,
+        child: Container(
           color: colors.shimmerBase,
           child: Icon(Icons.sports_soccer, size: 64.sp, color: colors.iconSecondary),
         ),
-      ),
+      );
+    }
+
+    return Stack(
+      children: [
+        SizedBox(
+          height: 250.h,
+          width: double.infinity,
+          child: PageView.builder(
+            controller: _pageController,
+            itemCount: imageUrls.length,
+            onPageChanged: (index) {
+              setState(() {
+                _currentImageIndex = index;
+              });
+            },
+            itemBuilder: (context, index) {
+              return Image.network(
+                imageUrls[index],
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  width: double.infinity,
+                  color: colors.shimmerBase,
+                  child: Icon(Icons.sports_soccer, size: 64.sp, color: colors.iconSecondary),
+                ),
+              );
+            },
+          ),
+        ),
+        if (imageUrls.length > 1)
+          Positioned(
+            bottom: 20.h,
+            left: 0,
+            right: 0,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                imageUrls.length,
+                (index) => Container(
+                  margin: EdgeInsets.symmetric(horizontal: 4.w),
+                  width: _currentImageIndex == index ? 12.w : 6.w,
+                  height: 6.h,
+                  decoration: BoxDecoration(
+                    color: _currentImageIndex == index
+                        ? AppColors.primary
+                        : Colors.white.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(3.r),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 

@@ -8,6 +8,8 @@ import 'package:play_ora/spalsh_screen.dart';
 import 'package:play_ora/utils/app_themes.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:play_ora/services/deep_link_service.dart';
+
 import 'lib/dashboard/controller/theme_controller.dart';
 
 void main() async {
@@ -19,6 +21,7 @@ void main() async {
 
   // Initialize ThemeController BEFORE runApp
   Get.put(ThemeController(), permanent: true);
+  await Get.putAsync(() => DeepLinkService().init());
   runApp(MyApp(isFirstTime: isFirstTime));
 }
 

@@ -91,6 +91,7 @@ class Courts {
   int? id;
   String? name;
   String? image;
+  List<String>? images;
   int? categoryId;
   String? categoryName;
   String? categoryImage;
@@ -103,6 +104,7 @@ class Courts {
       {this.id,
       this.name,
       this.image,
+      this.images,
       this.categoryId,
       this.categoryName,
       this.categoryImage,
@@ -115,6 +117,9 @@ class Courts {
     id = json['id'];
     name = json['name'];
     image = json['image'];
+    if (json['images'] != null) {
+      images = List<String>.from(json['images']);
+    }
     categoryId = json['category_id'];
     categoryName = json['category_name'];
     categoryImage = json['category_image'];
@@ -129,6 +134,7 @@ class Courts {
     data['id'] = this.id;
     data['name'] = this.name;
     data['image'] = this.image;
+    data['images'] = this.images;
     data['category_id'] = this.categoryId;
     data['category_name'] = this.categoryName;
     data['category_image'] = this.categoryImage;
