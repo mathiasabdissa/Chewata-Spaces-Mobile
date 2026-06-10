@@ -1,4 +1,5 @@
 
+
  
  
 import 'package:flutter/material.dart';
@@ -83,9 +84,7 @@ print({"check token ${token}"});
       required String date,
       required String startTime,
       required String endTime,
-      required String paymentIntentId,
-      required String cardBrand,
-      required String cardLastDigits,
+      required String leulReference,
   }) async {
     final res = await apiService.callApiWithMap(
         api: 'new-booking',
@@ -95,86 +94,33 @@ print({"check token ${token}"});
           'date': date,
           'start_time': startTime,
           'end_time': endTime,
-          'payment_intent_id': paymentIntentId,
-          'card_brand': cardBrand,
-          'card_last_digits':cardLastDigits
+          'leul_reference': leulReference,
         }
     );
     return res;
   }
 
-  // Load Stripe secret key from environment — never hardcode secrets in source
-  // For local testing: run with --dart-define=STRIPE_SECRET_KEY=sk_test_...
-  // OR paste your sk_test_... key in defaultValue below (never commit it!)
-  static const String _stripeSecretKey = String.fromEnvironment(
-    'STRIPE_SECRET_KEY',
-    defaultValue: '', // ← paste your sk_test_... here for local dev only
-  );
-
-  // Calls Stripe API directly for Testing/Practice only
-  // WARN: NEVER do this in production. Secret keys should be on the backend.
-  Future<Map<String, dynamic>?> createPaymentIntent(double amount, String currency) async {
-    try {
-      final dio = Dio();
-      final response = await dio.post(
-        'https://api.stripe.com/v1/payment_intents',
-        options: Options(
-          headers: {
-            'Authorization': 'Bearer $_stripeSecretKey',
-            'Content-Type': 'application/x-www-form-urlencoded'
-          },
-        ),
-        data: {
-          'amount': (amount * 100).toInt(), // Amount in cents
-          'currency': currency,
-          'payment_method_types[]': 'card'
-        },
-      );
-
-      if (response.statusCode == 200) {
-        return {
-          'clientSecret': response.data['client_secret'],
-          'id': response.data['id'], // Payment Intent ID
-          'status': response.data['status'],
-        };
-      }
-    } catch (e) {
-      print("Error creating payment intent directly: $e");
-      if (e is DioException) {
-        print("Stripe API Error: ${e.response?.data}");
-      }
+  /// Calls our Laravel backend which proxies the Leul verification.
+  /// Returns verification details on success, null on failure.
+  Future<Map<String, dynamic>?> verifyLeulPayment({
+    required String reference,
+    required double amount,
+    String? suffix, // Required for CBE payments
+  }) async {
+    final payload = <String, dynamic>{
+      'reference': reference,
+      'amount': amount,
+    };
+    if (suffix != null && suffix.isNotEmpty) {
+      payload['suffix'] = suffix;
     }
-    return null;
-  }
 
-  // Fetch Payment Details (Brand, Last4)
-  Future<Map<String, dynamic>?> getPaymentDetails(String paymentIntentId) async {
-    try {
-      final dio = Dio();
-      final response = await dio.get(
-        'https://api.stripe.com/v1/payment_intents/$paymentIntentId',
-        queryParameters: {
-          'expand[]': 'payment_method',
-        },
-        options: Options(
-          headers: {
-            'Authorization': 'Bearer $_stripeSecretKey',
-            'Content-Type': 'application/x-www-form-urlencoded'
-          },
-        ),
-      );
-
-      if (response.statusCode == 200) {
-         // Extract card details
-         final data = response.data;
-         if (data['payment_method'] != null && data['payment_method']['card'] != null) {
-           return data['payment_method']['card'];
-         }
-      }
-    } catch (e) {
-      print("Error fetching payment details: $e");
-    }
-    return null;
+    final res = await apiService.callApiWithoutData(
+      api: 'booking/verify-payment',
+      requestType: 'Post',
+      mapData: payload,
+    );
+    return res;
   }
 
     void _handleDioError(DioException e) {
@@ -228,7 +174,7 @@ print({"check token ${token}"});
            // If the response is just a string (e.g. HTML or plain text error)
            // We can truncate it if it's too long, or just say generic error
            // For HTML 404, usually we don't want to show the full HTML.
-           if (e.response!.data.toString().contains("<!DOCTYPE html>")) {
+           if (e.response!.data.toString().contains('<!DOCTYPE html>')) {
               errorMsg = "Server returned an error (HTML response). Please check the API URL.";
            } else {
               errorMsg = e.response!.data.toString();

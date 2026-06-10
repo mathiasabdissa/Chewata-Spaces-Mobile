@@ -60,66 +60,53 @@ class BookingController extends GetxController {
         return;
       }
 
-      // FootballLoadingOverlay.show();
+      // Show payment instructions and reference input dialog
+      final result = await Get.dialog<Map<String, String>>(
+        _LeulPaymentDialog(totalPrice: totalPrice),
+        barrierDismissible: false,
+      );
 
-      // 2. Create Payment Intent
-      final paymentIntentData = await _bookingRepo.createPaymentIntent(totalPrice, 'USD'); 
-      // Assuming currency is USD or fetch from ground model if available
-
-      print("Stripe Response Data: $paymentIntentData");
-
-      if (paymentIntentData == null || paymentIntentData['clientSecret'] == null) {
-         Get.snackbar("Error", "Failed to initialize payment");
-         return;
-      }
-      
-      String paymentIntentId = paymentIntentData['id'] ?? 'Unknown ID';
-      print("PAYMENT INTENT ID: $paymentIntentId");
-      print("To send to server: { 'payment_intent_id': '$paymentIntentId', 'amount': $totalPrice }");
-
-      // 3. Initialize Payment Sheet
-      await Stripe.instance.initPaymentSheet(
-          paymentSheetParameters: SetupPaymentSheetParameters(
-            paymentIntentClientSecret: paymentIntentData['clientSecret'],
-            merchantDisplayName: 'PlayOra',
-            style: ThemeMode.light,
-      ));
-
-      // 4. Present Payment Sheet
-      await Stripe.instance.presentPaymentSheet();
-      String? brand;
-      String? last4;
-      // Fetch and print card details for the user
-      print("Payment Successful - Fetching details...");
-      final cardDetails = await _bookingRepo.getPaymentDetails(paymentIntentId);
-      if (cardDetails != null) {
-       brand = cardDetails['brand'] ?? 'Unknown';
-         last4 = cardDetails['last4'] ?? '????';
-        print("--------------------------------------------------");
-        print("CARD BRAND: $brand");
-        print("LAST 4 DIGITS: $last4");
-        print("--------------------------------------------------");
-      } else {
-        print("Could not fetch card details.");
+      if (result == null || result['reference'] == null || result['reference']!.isEmpty) {
+        Get.snackbar("Cancelled", "Payment verification cancelled.");
+        return;
       }
 
-      // 5. Create Booking on Success
-      await _createBooking(courtId, date, startTime, endTime, paymentIntentId, brand?? '', last4??'');
+      final reference = result['reference']!;
+      final suffix = result['suffix'];
 
-    } on StripeException catch (e) {
-      print('Stripe Error: $e');
-       Get.snackbar("Payment Cancelled", "Payment flow was cancelled or failed.");
+      // Show loading while verifying
+      Get.dialog(
+        const Center(child: CircularProgressIndicator()),
+        barrierDismissible: false,
+      );
+
+      // Verify the payment
+      final verificationResult = await _bookingRepo.verifyLeulPayment(
+        reference: reference,
+        amount: totalPrice,
+        suffix: suffix,
+      );
+
+      // Close loading dialog
+      if (Get.isDialogOpen ?? false) Get.back();
+
+      if (verificationResult != null) {
+        // Payment verified! Create the booking
+        print("Payment Verified Successfully: $verificationResult");
+        await _createBooking(courtId, date, startTime, endTime, reference);
+      }
+
     } catch (e) {
+      // Close loading dialog if open
+      if (Get.isDialogOpen ?? false) Get.back();
       print('Error during payment/booking: $e');
       Get.snackbar("Error", "Something went wrong: $e");
-    } finally {
-       // FootballLoadingOverlay.hide();
     }
   }
 
-  Future<void> _createBooking(String courtId, DateTime date, String startTime, String endTime, String paymentIntentId, String cardBrand, String cardLastDigits) async {
+  Future<void> _createBooking(String courtId, DateTime date, String startTime, String endTime, String leulReference) async {
     try {
-      String formattedDate = DateFormat('dd-MMM-yyyy').format(date); // Ensure format matches API requirement: 22-Jan-2026
+      String formattedDate = DateFormat('yyyy-MM-dd').format(date); // Use standard yyyy-MM-dd
       
       String formattedStartTime = _convertTimeTo24Hour(startTime);
       String formattedEndTime = _convertTimeTo24Hour(endTime);
@@ -129,9 +116,7 @@ class BookingController extends GetxController {
         date: formattedDate,
         startTime: formattedStartTime,
         endTime: formattedEndTime,
-        paymentIntentId: paymentIntentId,
-        cardBrand: cardBrand,
-        cardLastDigits: cardLastDigits
+        leulReference: leulReference,
       );
       
       if (res != null) {
@@ -199,5 +184,101 @@ class BookingController extends GetxController {
       print("Time formatting error for $timeStr: $e");
       return timeStr;
     }
+  }
+}
+
+class _LeulPaymentDialog extends StatefulWidget {
+  final double totalPrice;
+
+  const _LeulPaymentDialog({required this.totalPrice});
+
+  @override
+  State<_LeulPaymentDialog> createState() => _LeulPaymentDialogState();
+}
+
+class _LeulPaymentDialogState extends State<_LeulPaymentDialog> {
+  final _referenceController = TextEditingController();
+  final _suffixController = TextEditingController();
+  String _selectedProvider = 'telebirr'; // Default to Telebirr
+
+  @override
+  void dispose() {
+    _referenceController.dispose();
+    _suffixController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Complete Payment'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Please pay ETB ${widget.totalPrice.toStringAsFixed(2)} using Telebirr or CBE and enter the reference number below.',
+              style: const TextStyle(fontSize: 14),
+            ),
+            const SizedBox(height: 16),
+            DropdownButtonFormField<String>(
+              value: _selectedProvider,
+              decoration: const InputDecoration(
+                labelText: 'Payment Method',
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(value: 'telebirr', child: Text('Telebirr')),
+                DropdownMenuItem(value: 'cbe', child: Text('CBE (Commercial Bank of Ethiopia)')),
+              ],
+              onChanged: (val) {
+                if (val != null) setState(() => _selectedProvider = val);
+              },
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _referenceController,
+              decoration: const InputDecoration(
+                labelText: 'Transaction Reference',
+                hintText: 'e.g. FT253089F68Z',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            if (_selectedProvider == 'cbe') ...[
+              const SizedBox(height: 16),
+              TextField(
+                controller: _suffixController,
+                decoration: const InputDecoration(
+                  labelText: 'Account Suffix (CBE Only)',
+                  hintText: 'e.g. 16825193',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+              ),
+            ]
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Get.back(result: null),
+          child: const Text('Cancel'),
+        ),
+        ElevatedButton(
+          onPressed: () {
+            if (_referenceController.text.trim().isEmpty) {
+              Get.snackbar('Error', 'Please enter a reference number');
+              return;
+            }
+            Get.back(result: {
+              'reference': _referenceController.text.trim(),
+              'suffix': _suffixController.text.trim(),
+            });
+          },
+          child: const Text('Verify & Book'),
+        ),
+      ],
+    );
   }
 }

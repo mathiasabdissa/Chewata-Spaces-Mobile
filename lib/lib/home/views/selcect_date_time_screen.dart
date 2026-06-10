@@ -30,6 +30,7 @@ class SelectDateTimeScreen extends StatefulWidget {
 class _SelectDateTimeScreenState extends State<SelectDateTimeScreen> {
   final BookingController controller = Get.put(BookingController());
   DateTime selectedDate = DateTime.now();
+  late DateTime focusedMonth = DateTime(selectedDate.year, selectedDate.month, 1);
   List<Slot> selectedSlots = []; // Changed to list for multiple selection
   
   @override
@@ -256,50 +257,39 @@ class _SelectDateTimeScreenState extends State<SelectDateTimeScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          '${_getMonthName(selectedDate.month)} ${selectedDate.year}',
+          '${_getMonthName(focusedMonth.month)} ${focusedMonth.year}',
           style: AppTextStyle.bold20(context),
         ),
         Row(
           children: [
             IconButton(
               icon: Icon(Icons.calendar_today, color: colors.iconPrimary),
-              onPressed: () async {
-                final picked = await showDatePicker(
-                  context: context,
-                  initialDate: selectedDate,
-                  firstDate: DateTime.now(),
-                  lastDate: DateTime.now().add(const Duration(days: 365)),
-                );
-                if (picked != null) {
-                  setState(() {
-                    selectedDate = picked;
-                  });
-                  _fetchSlots();
-                }
+              onPressed: () {
+                setState(() {
+                  selectedDate = DateTime.now();
+                  focusedMonth = DateTime(selectedDate.year, selectedDate.month, 1);
+                });
+                _fetchSlots();
               },
             ),
             IconButton(
               icon: Icon(Icons.chevron_left, color: colors.iconPrimary),
               onPressed: () {
                 setState(() {
-                  selectedDate = DateTime(
-                    selectedDate.year,
-                    selectedDate.month - 1,
-                  );
+                  int year = focusedMonth.year;
+                  int month = focusedMonth.month - 1;
+                  focusedMonth = DateTime(year, month, 1);
                 });
-                _fetchSlots();
               },
             ),
             IconButton(
               icon: Icon(Icons.chevron_right, color: colors.iconPrimary),
               onPressed: () {
                 setState(() {
-                  selectedDate = DateTime(
-                    selectedDate.year,
-                    selectedDate.month + 1,
-                  );
+                  int year = focusedMonth.year;
+                  int month = focusedMonth.month + 1;
+                  focusedMonth = DateTime(year, month, 1);
                 });
-                _fetchSlots();
               },
             ),
           ],
@@ -310,14 +300,14 @@ class _SelectDateTimeScreenState extends State<SelectDateTimeScreen> {
 
   Widget _buildCalendar(AppThemeColors colors) {
     final daysInMonth = DateTime(
-      selectedDate.year,
-      selectedDate.month + 1,
+      focusedMonth.year,
+      focusedMonth.month + 1,
       0,
     ).day;
 
     final firstDayOfMonth = DateTime(
-      selectedDate.year,
-      selectedDate.month,
+      focusedMonth.year,
+      focusedMonth.month,
       1,
     ).weekday;
 
@@ -356,8 +346,10 @@ class _SelectDateTimeScreenState extends State<SelectDateTimeScreen> {
             }
 
             final day = index - (firstDayOfMonth - 2);
-            final date = DateTime(selectedDate.year, selectedDate.month, day);
-            final isSelected = selectedDate.day == day;
+            final date = DateTime(focusedMonth.year, focusedMonth.month, day);
+            final isSelected = selectedDate.year == date.year &&
+                               selectedDate.month == date.month &&
+                               selectedDate.day == day;
             final isPast = date.isBefore(
               DateTime.now().subtract(const Duration(days: 1)),
             );
