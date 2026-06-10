@@ -263,14 +263,14 @@ class _CourtListItemCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    court.name ?? '',
+                    court.groundName ?? '',
                     style: AppTextStyle.bold16(context),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    court.groundName ?? '',
+                    court.name ?? '',
                     style: AppTextStyle.medium12(context).copyWith(color: AppColors.primary),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

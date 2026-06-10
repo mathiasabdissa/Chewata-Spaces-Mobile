@@ -92,6 +92,29 @@ class HomeScreen extends StatelessWidget {
 
                   SizedBox(height: 32.h),
 
+                  // Courts Section
+                  _buildSectionHeader(
+                    context: context,
+                    title: 'Courts',
+                    onViewAll: () => Get.to(
+                      () => CourtsViewAllScreen(),
+                      transition: Transition.rightToLeft,
+                    ),
+                  ),
+
+                  SizedBox(height: 20.h),
+
+                  // Courts List
+                  Obx(() {
+                    return _buildCourtsList(
+                      context,
+                      homeController.courtsList,
+                      colors,
+                    );
+                  }),
+
+                  SizedBox(height: 32.h),
+
                   // Popular Ground Section
                   _buildSectionHeader(
                     context: context,
@@ -111,27 +134,6 @@ class HomeScreen extends StatelessWidget {
                     return _buildPopularGroundsList(
                       context,
                       homeController.popularGroundsList,
-                      colors,
-                    );
-                  }),
-
-                  // Courts Section
-                  _buildSectionHeader(
-                    context: context,
-                    title: 'Courts',
-                    onViewAll: () => Get.to(
-                      () => CourtsViewAllScreen(),
-                      transition: Transition.rightToLeft,
-                    ),
-                  ),
-
-                  SizedBox(height: 20.h),
-
-                  // Courts List
-                  Obx(() {
-                    return _buildCourtsList(
-                      context,
-                      homeController.courtsList,
                       colors,
                     );
                   }),
@@ -946,8 +948,15 @@ class _CourtCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    court.name ?? '',
+                    court.groundName ?? '',
                     style: AppTextStyle.bold16(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  SizedBox(height: 4.h),
+                  Text(
+                    court.name ?? '',
+                    style: AppTextStyle.medium12(context).copyWith(color: AppColors.primary),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

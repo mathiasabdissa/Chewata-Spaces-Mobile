@@ -155,18 +155,41 @@ class _GroundDetailsScreenState extends State<GroundDetailsScreen> {
         ? (courts[_currentCourtIndex].image ?? courts[_currentCourtIndex].categoryImage ?? ground.image ?? '')
         : (ground.image ?? '');
 
-    return SizedBox(
-      height: 250.h,
-      width: double.infinity,
-      child: Image.network(
-        imageUrl,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => Container(
+    return Stack(
+      children: [
+        SizedBox(
+          height: 250.h,
           width: double.infinity,
-          color: colors.shimmerBase,
-          child: Icon(Icons.sports_soccer, size: 64.sp, color: colors.iconSecondary),
+          child: Image.network(
+            imageUrl,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => Container(
+              width: double.infinity,
+              color: colors.shimmerBase,
+              child: Icon(Icons.sports_soccer, size: 64.sp, color: colors.iconSecondary),
+            ),
+          ),
         ),
-      ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withOpacity(0.4),
+                    Colors.transparent,
+                    Colors.transparent,
+                    Colors.black.withOpacity(0.45),
+                  ],
+                  stops: const [0.0, 0.25, 0.75, 1.0],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

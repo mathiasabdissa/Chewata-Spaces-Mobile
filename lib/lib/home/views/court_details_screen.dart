@@ -210,6 +210,25 @@ class _CourtDetailsScreenState extends State<CourtDetailsScreen> {
             },
           ),
         ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withOpacity(0.4),
+                    Colors.transparent,
+                    Colors.transparent,
+                    Colors.black.withOpacity(0.45),
+                  ],
+                  stops: const [0.0, 0.25, 0.75, 1.0],
+                ),
+              ),
+            ),
+          ),
+        ),
         if (imageUrls.length > 1)
           Positioned(
             bottom: 20.h,
