@@ -544,9 +544,7 @@ class _CourtDetailsScreenState extends State<CourtDetailsScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   padding: EdgeInsets.symmetric(vertical: 16.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
+                  shape: const StadiumBorder(),
                 ),
                 child: Text(
                   'Book Now',

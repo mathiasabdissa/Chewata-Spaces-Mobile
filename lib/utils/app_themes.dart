@@ -75,9 +75,7 @@ class AppThemes {
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: const StadiumBorder(),
         textStyle: GoogleFonts.gabarito(
           fontSize: 16,
           fontWeight: FontWeight.w600,
@@ -88,9 +86,7 @@ class AppThemes {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primary,
         side: const BorderSide(color: AppColors.primary),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: const StadiumBorder(),
         textStyle: GoogleFonts.gabarito(
           fontSize: 16,
           fontWeight: FontWeight.w600,
@@ -193,9 +189,7 @@ class AppThemes {
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: const StadiumBorder(),
         textStyle: GoogleFonts.gabarito(
           fontSize: 16,
           fontWeight: FontWeight.w600,
@@ -206,9 +200,7 @@ class AppThemes {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primary,
         side: const BorderSide(color: AppColors.primary),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: const StadiumBorder(),
         textStyle: GoogleFonts.gabarito(
           fontSize: 16,
           fontWeight: FontWeight.w600,

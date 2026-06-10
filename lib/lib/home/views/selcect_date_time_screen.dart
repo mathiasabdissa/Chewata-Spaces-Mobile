@@ -212,7 +212,7 @@ class _SelectDateTimeScreenState extends State<SelectDateTimeScreen> {
                         color: selectedSlots.isNotEmpty
                             ? AppColors.primary
                             : colors.divider,
-                        borderRadius: BorderRadius.circular(12.r),
+                        borderRadius: BorderRadius.circular(30.r),
                       ),
                       child: Center(
                         child: Row(

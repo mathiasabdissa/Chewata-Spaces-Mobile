@@ -197,11 +197,9 @@ class _CategoryGroundsScreenState extends State<CategoryGroundsScreen> {
           ElevatedButton.icon(
             onPressed: () => Get.back(),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12.r),
-              ),
+               backgroundColor: AppColors.primary,
+               padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+               shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.explore, color: Colors.white),
             label: Text('Explore Other Categories', style: AppTextStyle.mediumWhite14),

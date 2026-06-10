@@ -110,9 +110,7 @@ class ProfileScreen extends StatelessWidget {
                         backgroundColor: AppColors.error.withOpacity(0.1),
                         foregroundColor: AppColors.error,
                         padding: EdgeInsets.symmetric(vertical: 16.h),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
+                        shape: const StadiumBorder(),
                         elevation: 0,
                       ),
                       icon: const Icon(Icons.logout_rounded),

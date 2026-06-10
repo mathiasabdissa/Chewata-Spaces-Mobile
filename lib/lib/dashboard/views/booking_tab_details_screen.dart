@@ -168,9 +168,7 @@ class _BookingTabDetailsScreenState extends State<BookingTabDetailsScreen> {
                     backgroundColor: Colors.redAccent,
                     disabledBackgroundColor: Colors.grey,
                     padding: EdgeInsets.symmetric(vertical: 16.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
+                    shape: const StadiumBorder(),
                   ),
                   child: Text(
                     'Continue',
@@ -254,9 +252,7 @@ class _BookingTabDetailsScreenState extends State<BookingTabDetailsScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.redAccent,
                     padding: EdgeInsets.symmetric(vertical: 14.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
+                    shape: const StadiumBorder(),
                   ),
                   child: Text(
                     'Yes, Cancel Booking',
@@ -277,9 +273,7 @@ class _BookingTabDetailsScreenState extends State<BookingTabDetailsScreen> {
                     side: BorderSide(
                       color: isDark ? Colors.grey[700]! : Colors.grey[300]!,
                     ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
+                    shape: const StadiumBorder(),
                   ),
                   child: Text(
                     'Keep Booking',
@@ -414,9 +408,7 @@ class _BookingTabDetailsScreenState extends State<BookingTabDetailsScreen> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.redAccent,
                           padding: EdgeInsets.symmetric(vertical: 16.h),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
+                          shape: const StadiumBorder(),
                         ),
                         child: Text(
                           'Cancel Booking',

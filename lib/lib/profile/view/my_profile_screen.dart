@@ -751,9 +751,7 @@ ProfileController profileController = Get.find();
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.error,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8.r),
-              ),
+              shape: const StadiumBorder(),
             ),
             child: Text(
               'Delete',
