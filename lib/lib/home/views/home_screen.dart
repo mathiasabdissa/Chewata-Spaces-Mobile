@@ -79,19 +79,19 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: 20.h),
+                  SizedBox(height: 2.h),
 
                   // Category Filters under Courts
                   _buildCategoryFilters(context, colors),
 
-                  SizedBox(height: 16.h),
+                  SizedBox(height: 0.h),
 
                   // Courts List
                   Obx(() {
                     final filteredCourts = homeController.selectedHomeCategory.value == null
                         ? homeController.courtsList
                         : homeController.courtsList
-                            .where((c) => c.categoryName == homeController.selectedHomeCategory.value!.name)
+                            .where((c) => c.categoryName?.toLowerCase() == homeController.selectedHomeCategory.value!.name.toLowerCase())
                             .toList();
 
                     return _buildCourtsList(
@@ -481,10 +481,11 @@ homeController.nearByGroundsList.isEmpty? Container(
   Widget _buildCategoryFilters(BuildContext context, AppThemeColors colors) {
     return Obx(() {
       final categories = homeController.categoriesList;
+      final activeCategory = homeController.selectedHomeCategory.value;
       if (categories.isEmpty) return const SizedBox.shrink();
 
       return Container(
-        height: 92.h,
+        height: 75.h,
         margin: EdgeInsets.only(bottom: 12.h),
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
@@ -494,8 +495,8 @@ homeController.nearByGroundsList.isEmpty? Container(
             final isAll = index == 0;
             final category = isAll ? null : categories[index - 1];
             final isSelected = isAll 
-                ? homeController.selectedHomeCategory.value == null 
-                : homeController.selectedHomeCategory.value?.id == category?.id;
+                ? activeCategory == null 
+                : activeCategory?.id == category?.id;
 
             return Padding(
               padding: EdgeInsets.only(right: 16.w),
@@ -983,6 +984,10 @@ class _CourtCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(25.r),
           color: colors.surface,
+          border: Border.all(
+            color: colors.divider,
+            width: 0.3.w,
+          ),
           boxShadow: colors.cardShadow,
         ),
         child: Column(

@@ -232,6 +232,10 @@ class _CourtListItemCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: BorderRadius.circular(20.r),
+          border: Border.all(
+            color: colors.divider,
+            width: 1.w,
+          ),
           boxShadow: colors.cardShadow,
         ),
         child: Row(
