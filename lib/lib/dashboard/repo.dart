@@ -104,7 +104,10 @@ print({"check token ${token}"});
   }
 
   // Load Stripe secret key from environment — never hardcode secrets in source
-  static const String _stripeSecretKey = String.fromEnvironment('STRIPE_SECRET_KEY');
+  static const String _stripeSecretKey = String.fromEnvironment(
+    'STRIPE_SECRET_KEY',
+    defaultValue: '', // You can paste your sk_test_... key here for local testing
+  );
 
   // Calls Stripe API directly for Testing/Practice only
   // WARN: NEVER do this in production. Secret keys should be on the backend.

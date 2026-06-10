@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:play_ora/lib/home/model/court_model.dart';
+import 'package:play_ora/lib/home/model/all_categories_model.dart';
 import '../../../utils/app_colors.dart';
 import '../../../utils/app_text_style.dart';
 import '../../../utils/app_theme_colors.dart';
@@ -20,6 +21,7 @@ class CourtsViewAllScreen extends StatefulWidget {
 
 class _CourtsViewAllScreenState extends State<CourtsViewAllScreen> {
   final HomeController homeController = Get.find<HomeController>();
+  AllCategoryModel? _selectedCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +33,13 @@ class _CourtsViewAllScreenState extends State<CourtsViewAllScreen> {
         child: Column(
           children: [
             _buildAppBar(context, colors),
+            _buildCategoryFilters(context, colors),
             Expanded(
               child: Obx(() {
-                final courts = widget.courts ?? homeController.courtsList;
+                final allCourts = widget.courts ?? homeController.courtsList;
+                final courts = _selectedCategory == null
+                    ? allCourts
+                    : allCourts.where((c) => c.categoryName?.toLowerCase() == _selectedCategory!.name.toLowerCase()).toList();
 
                 if (courts.isEmpty) {
                   return _buildEmptyState(context, colors);
@@ -65,6 +71,93 @@ class _CourtsViewAllScreenState extends State<CourtsViewAllScreen> {
         ),
       ),
     );
+  }
+
+  Widget _buildCategoryFilters(BuildContext context, AppThemeColors colors) {
+    return Obx(() {
+      final categories = homeController.categoriesList;
+      if (categories.isEmpty) return const SizedBox.shrink();
+
+      return Container(
+        height: 92.h,
+        margin: EdgeInsets.only(bottom: 12.h),
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          itemCount: categories.length + 1,
+          itemBuilder: (context, index) {
+            final isAll = index == 0;
+            final category = isAll ? null : categories[index - 1];
+            final isSelected = isAll 
+                ? _selectedCategory == null 
+                : _selectedCategory?.id == category?.id;
+
+            return Padding(
+              padding: EdgeInsets.only(right: 16.w),
+              child: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _selectedCategory = category;
+                  });
+                },
+                child: Column(
+                  children: [
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      width: 60.w,
+                      height: 60.w,
+                      decoration: BoxDecoration(
+                        color: isSelected 
+                            ? AppColors.primary 
+                            : (context.isDark ? colors.surface : (category?.color ?? Colors.grey[200]!)),
+                        shape: BoxShape.circle,
+                        boxShadow: colors.cardShadow,
+                        border: (isAll && isSelected) 
+                            ? Border.all(color: Colors.white, width: 2) 
+                            : null,
+                      ),
+                      child: Center(
+                        child: isAll
+                            ? ClipRRect(
+                                borderRadius: BorderRadius.circular(30.r),
+                                child: Image.asset(
+                                  'assets/images/app_icon.png',
+                                  width: 32.w,
+                                  height: 32.w,
+                                  fit: BoxFit.cover,
+                                ),
+                              )
+                            : Image.network(
+                                category!.image,
+                                width: 26.w,
+                                height: 26.h,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Icon(
+                                    Icons.category_rounded,
+                                    size: 24.sp,
+                                    color: colors.iconSecondary,
+                                  );
+                                },
+                              ),
+                      ),
+                    ),
+                    SizedBox(height: 6.h),
+                    Text(
+                      isAll ? 'All' : category!.name,
+                      style: AppTextStyle.medium12(context).copyWith(
+                        color: isSelected ? AppColors.primary : colors.textSecondary,
+                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    });
   }
 
   Widget _buildAppBar(BuildContext context, AppThemeColors colors) {
