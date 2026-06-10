@@ -16,6 +16,7 @@ class HomeController extends GetxController {
   RxList<PopularGroundsModel> popularGroundsList = RxList<PopularGroundsModel>([]);
   RxList<NearbyGroundModel> nearByGroundsList = RxList<NearbyGroundModel>([]);
   RxList<CourtModel> courtsList = RxList<CourtModel>([]);
+  final Rxn<AllCategoryModel> selectedHomeCategory = Rxn<AllCategoryModel>();
 
   Rx<GroundDetailModel> groundDetailsList = Rx<GroundDetailModel>(GroundDetailModel());
 

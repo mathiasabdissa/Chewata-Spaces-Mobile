@@ -69,29 +69,6 @@ class HomeScreen extends StatelessWidget {
 
                   // SizedBox(height: 32.h),
 
-                  // Categories Section
-                  _buildSectionHeader(
-                    context: context,
-                    title: 'Categories',
-                    onViewAll: () => Get.to(
-                      () => const CategoriesViewAllScreen(),
-                      transition: Transition.rightToLeft,
-                    ),
-                  ),
-
-                  SizedBox(height: 20.h),
-
-                  // Categories Grid
-                  Obx(() {
-                    return _buildCategoriesGrid(
-                      context,
-                      homeController.categoriesList,
-                      colors,
-                    );
-                  }),
-
-                  SizedBox(height: 32.h),
-
                   // Courts Section
                   _buildSectionHeader(
                     context: context,
@@ -104,11 +81,22 @@ class HomeScreen extends StatelessWidget {
 
                   SizedBox(height: 20.h),
 
+                  // Category Filters under Courts
+                  _buildCategoryFilters(context, colors),
+
+                  SizedBox(height: 16.h),
+
                   // Courts List
                   Obx(() {
+                    final filteredCourts = homeController.selectedHomeCategory.value == null
+                        ? homeController.courtsList
+                        : homeController.courtsList
+                            .where((c) => c.categoryName == homeController.selectedHomeCategory.value!.name)
+                            .toList();
+
                     return _buildCourtsList(
                       context,
-                      homeController.courtsList,
+                      filteredCourts,
                       colors,
                     );
                   }),
@@ -490,7 +478,90 @@ homeController.nearByGroundsList.isEmpty? Container(
       ),
     );
   }
+  Widget _buildCategoryFilters(BuildContext context, AppThemeColors colors) {
+    return Obx(() {
+      final categories = homeController.categoriesList;
+      if (categories.isEmpty) return const SizedBox.shrink();
 
+      return Container(
+        height: 92.h,
+        margin: EdgeInsets.only(bottom: 12.h),
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          itemCount: categories.length + 1,
+          itemBuilder: (context, index) {
+            final isAll = index == 0;
+            final category = isAll ? null : categories[index - 1];
+            final isSelected = isAll 
+                ? homeController.selectedHomeCategory.value == null 
+                : homeController.selectedHomeCategory.value?.id == category?.id;
+
+            return Padding(
+              padding: EdgeInsets.only(right: 16.w),
+              child: GestureDetector(
+                onTap: () {
+                  homeController.selectedHomeCategory.value = category;
+                },
+                child: Column(
+                  children: [
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      width: 60.w,
+                      height: 60.w,
+                      decoration: BoxDecoration(
+                        color: isSelected 
+                            ? AppColors.primary 
+                            : (context.isDark ? colors.surface : (category?.color ?? Colors.grey[200]!)),
+                        shape: BoxShape.circle,
+                        boxShadow: colors.cardShadow,
+                        border: (isAll && isSelected) 
+                            ? Border.all(color: Colors.white, width: 2) 
+                            : null,
+                      ),
+                      child: Center(
+                        child: isAll
+                            ? ClipRRect(
+                                borderRadius: BorderRadius.circular(30.r),
+                                child: Image.asset(
+                                  'assets/images/app_icon.png',
+                                  width: 32.w,
+                                  height: 32.w,
+                                  fit: BoxFit.cover,
+                                ),
+                              )
+                            : Image.network(
+                                category!.image,
+                                width: 26.w,
+                                height: 26.h,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Icon(
+                                    Icons.category_rounded,
+                                    size: 24.sp,
+                                    color: colors.iconSecondary,
+                                  );
+                                },
+                              ),
+                      ),
+                    ),
+                    SizedBox(height: 6.h),
+                    Text(
+                      isAll ? 'All' : category!.name,
+                      style: AppTextStyle.medium12(context).copyWith(
+                        color: isSelected 
+                            ? AppColors.primary 
+                            : colors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    });
+  }
 
 }
 
