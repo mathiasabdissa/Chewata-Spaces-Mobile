@@ -136,9 +136,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       horizontal: 24.w,
                                       vertical: 12.h,
                                     ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8.r),
-                                    ),
+                                    shape: const StadiumBorder(),
                                   ),
                                   child: Text(
                                     'Skip',
@@ -172,9 +170,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     horizontal: isLastPage ? 16.w : 24.w,
                                     vertical: 12.h,
                                   ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8.r),
-                                  ),
+                                  shape: const StadiumBorder(),
                                   elevation: 0,
                                 ),
                                 child: Text(

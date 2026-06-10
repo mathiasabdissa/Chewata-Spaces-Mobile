@@ -342,9 +342,7 @@ class SettingsScreen extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.redAccent,
                         padding: EdgeInsets.symmetric(vertical: 14.h),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
+                        shape: const StadiumBorder(),
                         elevation: 0,
                       ),
                       child: Text(
@@ -365,9 +363,7 @@ class SettingsScreen extends StatelessWidget {
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                         side: BorderSide(color: colors.divider),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
+                        shape: const StadiumBorder(),
                       ),
                       child: Text(
                         'Cancel',
@@ -554,9 +550,7 @@ class SettingsScreen extends StatelessWidget {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.redAccent,
                               padding: EdgeInsets.symmetric(vertical: 14.h),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12.r),
-                              ),
+                              shape: const StadiumBorder(),
                               elevation: 0,
                             ),
                             child: Text(
