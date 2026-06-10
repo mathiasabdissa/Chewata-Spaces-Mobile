@@ -10,7 +10,7 @@ import '../lib/auth/view/login_screen.dart';
 
 class ApiService {
   static const String _endPoint = '/api/v1/';
-  static String bearer = 'bearer ';
+  static String bearer = 'Bearer ';
 
   static Future<String> getAccessToken() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();

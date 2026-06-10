@@ -104,9 +104,11 @@ print({"check token ${token}"});
   }
 
   // Load Stripe secret key from environment — never hardcode secrets in source
+  // For local testing: run with --dart-define=STRIPE_SECRET_KEY=sk_test_...
+  // OR paste your sk_test_... key in defaultValue below (never commit it!)
   static const String _stripeSecretKey = String.fromEnvironment(
     'STRIPE_SECRET_KEY',
-    defaultValue: '', // You can paste your sk_test_... key here for local testing
+    defaultValue: '', // ← paste your sk_test_... here for local dev only
   );
 
   // Calls Stripe API directly for Testing/Practice only

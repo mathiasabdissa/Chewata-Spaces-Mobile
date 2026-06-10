@@ -169,6 +169,54 @@ authController.login(
                   ),
                 ),
               ),
+              SizedBox(height: 20.h),
+              Row(
+                children: [
+                  Expanded(child: Divider(color: colors.divider)),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Text(
+                      'OR',
+                      style: AppTextStyle.regular14(context).copyWith(
+                        color: colors.textSecondary,
+                      ),
+                    ),
+                  ),
+                  Expanded(child: Divider(color: colors.divider)),
+                ],
+              ),
+              SizedBox(height: 20.h),
+
+              // Google Sign-In Button
+              OutlinedButton(
+                onPressed: () {
+                  authController.signInWithGoogle();
+                },
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: colors.divider),
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  minimumSize: Size(double.infinity, 50.h),
+                  shape: const StadiumBorder(),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'G  ',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20.sp,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                    Text(
+                      'Continue with Google',
+                      style: AppTextStyle.medium16(context),
+                    ),
+                  ],
+                ),
+              ),
               SizedBox(height: 32.h),
 
               // Sign up link

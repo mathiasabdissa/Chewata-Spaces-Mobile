@@ -18,7 +18,12 @@ class AppConstants {
   static const String phoneNumber = 'phoneNumber';
   static const String isWaiting = 'isWaiting';
   static const String remoteMessage = 'remoteMessage';
-  static const String stripePublishableKey = 'pk_test_51LzDyRD3Wf4czxfiEfomKm5pCBQ3r0ZShDBPrqmvxoWq8SHFFyPjaWPhNwATZXYOzwRjgRkZPVDhglc3bg5pi87R00K2Zpwwth';
+  // Must match the SAME Stripe account as STRIPE_SECRET_KEY passed via --dart-define
+  // Get it from: https://dashboard.stripe.com/test/apikeys
+  static const String stripePublishableKey = String.fromEnvironment(
+    'pk_test_51Ptqz0Rr0sWEgXePv3xQ9eUZEtNXcX4Ba0zkOETxbUDXDWqbNW8dpc4rg4liJKGActdfwptmfXYRXVByxsgpvSHx00atkCHEAy',
+    defaultValue: 'pk_test_51Ptqz0Rr0sWEgXePv3xQ9eUZEtNXcX4Ba0zkOETxbUDXDWqbNW8dpc4rg4liJKGActdfwptmfXYRXVByxsgpvSHx00atkCHEAy',
+  );
 
   static String getProfileImagePath(String profileImage) {
     return 'assets/images/$profileImage';

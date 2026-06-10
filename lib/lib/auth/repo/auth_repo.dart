@@ -24,6 +24,18 @@ class AuthRepo {
     );
   }
 
+  Future<Map<String, dynamic>?> googleSignIn(
+    Map<String, dynamic> mapData,
+  ) async {
+    log(mapData.toString());
+    String api = 'google-sign-in';
+    String requestType = 'Post';
+    return await apiService.callApiWithMap(
+      api: api,
+      requestType: requestType,
+      mapData: mapData,
+    );
+  }
 
   Future<Map<String, dynamic>?> updatePassword(
     Map<String, dynamic> mapData,

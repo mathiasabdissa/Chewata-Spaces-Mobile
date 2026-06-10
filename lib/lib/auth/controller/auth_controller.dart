@@ -9,6 +9,7 @@ import 'package:play_ora/lib/dashboard/views/bottom_nav.dart';
 import 'package:play_ora/utils/app_colors.dart';
 import 'package:play_ora/widgets/football_loading_overlay.dart';
 
+import 'package:google_sign_in/google_sign_in.dart';
 import '../view/login_screen.dart';
 
 class AuthController extends GetxController {
@@ -244,6 +245,59 @@ Future<void> login() async {
     FootballLoadingOverlay.hide();
   }
 }
+
+  Future<void> signInWithGoogle() async {
+    try {
+      isLoading.value = true;
+      FootballLoadingOverlay.show();
+
+      final GoogleSignIn googleSignIn = GoogleSignIn(
+        scopes: [
+          'email',
+          'profile',
+        ],
+      );
+
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      if (googleUser == null) {
+        isLoading.value = false;
+        FootballLoadingOverlay.hide();
+        return;
+      }
+
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+
+      final idToken = googleAuth.idToken;
+      final accessToken = googleAuth.accessToken;
+
+      if (idToken == null && accessToken == null) {
+        _showError("Failed to obtain Google authentication tokens.");
+        return;
+      }
+
+      final response = await _repo.googleSignIn({
+        'id_token': idToken ?? accessToken,
+        'email': googleUser.email,
+        'name': googleUser.displayName,
+      });
+
+      if (response != null) {
+        await _repo.saveUserData(response);
+        Get.offAll(
+          () => BottomNavScreen(),
+          transition: Transition.leftToRightWithFade,
+        );
+      } else {
+        _showError("Failed to authenticate with backend.");
+      }
+    } catch (e) {
+      log("Google Sign-In Error: $e");
+      _showError("Google sign-in failed. Please try again.");
+    } finally {
+      isLoading.value = false;
+      FootballLoadingOverlay.hide();
+    }
+  }
 
 
 

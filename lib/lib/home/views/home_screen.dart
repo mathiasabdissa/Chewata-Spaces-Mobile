@@ -57,12 +57,12 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 20.h),
+                  SizedBox(height: 10.h),
 
                   // Header
                   _buildHeader(context, colors),
 
-                  SizedBox(height: 24.h),
+                  SizedBox(height: 2.h),
 
                   // // Search and Filter
                   // _buildSearchBar(context, colors),
@@ -186,7 +186,7 @@ homeController.nearByGroundsList.isEmpty? Container(
                 style: AppTextStyle.regularSecondary14(context),
               );
             }),
-            SizedBox(height: 4.h),
+            SizedBox(height: 2.h),
             Text(_getGreeting(), style: AppTextStyle.bold24(context)),
           ],
         ),
